@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMURF SALINHAS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle, #1a0000, #000);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 999;
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #222;
+    border-top: 5px solid red;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* APP */
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 20px;
+    display: none;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #ff1a1a;
+    text-shadow: 0 0 25px red;
+}
+
+.header span {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,0,0,0.05);
+    border: 1px solid rgba(255,0,0,0.2);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,0,0,0.2);
+    animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* BOTÕES */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, red, darkred);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    box-shadow: 0 0 15px red;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid red;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+input.copiado {
+    box-shadow: 0 0 15px lime;
+}
+
+/* LOGIN */
+#login {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 300px;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: red;
+    margin-bottom: 20px;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: red;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+/* VIP */
+.vip {
+    color: gold;
+    font-weight: bold;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px gold; }
+    to { text-shadow: 0 0 20px gold; }
+}
+
+/* BOTÃO FLUTUANTE TEXTO */
+#floatingBtn {
+    position: fixed;
+    bottom: 80px;
+    right: 15px;
+    background: linear-gradient(90deg, red, darkred);
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px red;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* DISCORD FLUTUANTE */
+#discordFloat {
+    position: fixed;
+    bottom: 20px;
+    left: 15px;
+    width: 55px;
+    height: 55px;
+    background: #5865F2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px #5865F2;
+    animation: pulse 1.5s infinite;
+    z-index: 999;
+}
+
+#discordFloat img {
+    width: 30px;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px #5865F2; }
+    50% { box-shadow: 0 0 25px #5865F2; }
+    100% { box-shadow: 0 0 10px #5865F2; }
+}
+
+/* POPUP */
+#popupSmurf {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup-content {
+    background: #0a0a0a;
+    border: 1px solid red;
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 0 25px red;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.popup-content h2 {
+    color: red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loader"></div>
+    <p>Iniciando SMURF SALINHAS...</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h2>SMURF LOGIN</h2>
+        <button onclick="login()">Entrar com Discord</button>
+        <button onclick="login()">Entrar com Google</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div class="container" id="app">
+
+    <div class="header">
+        <h1>🔥 SMURF SALINHAS</h1>
+        <span id="online">0 usuários online</span>
+    </div>
+
+    <div class="card">
+        <h3>Código da Sala</h3>
+        <input id="codigo" value="#B06L40" readonly>
+        <button onclick="copiar()">Copiar Código</button>
+    </div>
+
+    <div class="card">
+        <h3>VIP</h3>
+        <p id="status">Status: Normal</p>
+        <button onclick="vip()">Ativar VIP Grátis</button>
+    </div>
+
+</div>
+
+<!-- BOTÃO TEXTO -->
+<div id="floatingBtn" onclick="saibaMais()">
+    saiba mais sobre o smurf
+</div>
+
+<!-- DISCORD -->
+<a href="https://discord.gg/JXts4gWeA" target="_blank" id="discordFloat">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png">
+</a>
+
+<!-- POPUP -->
+<div id="popupSmurf">
+    <div class="popup-content">
+        <h2>🔥 SMURF ✔</h2>
+        <p>
+        Um dos maiores criadores de salinhas 🚀<br><br>
+        +350 MIL seguidores no Instagram 🔥<br><br>
+        Influenciador verificado do Free Fire 🎮<br><br>
+        Referência total na comunidade.
+        </p>
+        <button onclick="fecharPopup()">Fechar</button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+},1500);
+
+function login(){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+}
+
+function showToast(msg){
+    let toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.style.display = "block";
+    setTimeout(()=> toast.style.display="none",2000);
+}
+
+function copiar(){
+    let c = document.getElementById("codigo");
+    c.select();
+    document.execCommand("copy");
+    c.classList.add("copiado");
+    showToast("Código copiado!");
+    setTimeout(()=> c.classList.remove("copiado"),1000);
+}
+
+function vip(){
+    document.getElementById("status").innerHTML =
+        "Status: <span class='vip'>VIP ATIVO</span>";
+    showToast("VIP ativado!");
+}
+
+setInterval(()=>{
+    let n = Math.floor(Math.random()*40)+480;
+    document.getElementById("online").innerText =
+        n + " usuários online";
+},2000);
+
+function saibaMais(){
+    document.getElementById("popupSmurf").style.display = "flex";
+}
+
+function fecharPopup(){
+    document.getElementById("popupSmurf").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
